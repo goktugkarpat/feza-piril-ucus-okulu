@@ -1,5 +1,5 @@
 /* Bütün sesler: sapan, malzemeler, çöküş, düzenekler, karakterler, müzik, dünya esintisi, anlatıcı. Sahibi: ses ajanı.
-   Dosyalar base64 paket (file:// altında da çalışır): sesler/efekt.js, efekt2.js (31–60. bölümlerin sesleri: yalnız gerektiğinde yüklenir, o bölümünkiler çözülür), muzik_<ad>.js (sesler/uretim/*.py üretir), anlatici.js (gen_voice.py).
+   Dosyalar base64 paket (file:// altında da çalışır): sesler/efekt.js, efekt2.js (31–60) ve efekt3.js (61–100: yalnız gerektiğinde yüklenir, o bölümünkiler çözülür), muzik_<ad>.js (sesler/uretim/*.py üretir), anlatici.js (gen_voice.py).
    Kendisi yükler: açılış perdesi kalkınca, MV.nefes ile küçük parçalarla, gerekliler önce. Yalnız bulunulan dünyanın müziği bellekte durur; anlatıcı sözü söyleneceği an çözülür.
    ?sessiz : hiç ses bağlamı açılmaz, ses dosyası yüklenmez.   ?sessiz&seskayit : (yalnız deneme) hoparlöre BAĞLANMADAN çalışır; MV.ses.kaydet() ile çıkan ses ölçülür.
    Dışarıya: MV.ses.ac() · MV.ses.cal(ad,{kaz,hiz,x,y,gecik,ara}) · MV.ses.soyle(anahtar,{onem,omur,gecik,ara,hemen}) · MV.ses.sus()
@@ -29,18 +29,23 @@
     }
     await nefes(0); await betik('anlatici'); await muz; MV.ses.hazir = true; if (biyom) { ekGetir(O.veri, biyom).catch(ekHata); await dunyaGetir(biyom); }
   }
-  /* 31–60: yeni düzenek, arkadaş ve varış sesleri. Paket ilk gerektiğinde okunur; yalnız bölümde geçen sesler çözülü durur (kal: eskileri silme, önden hazırlık) */
-  var EKD = { araba: 1, yayli: 1, kabarcik: 1, balina: 1, gayzer: 1, kaydirak: 1, gezegen: 1, dolap: 1, cekic: 1, buyut: 1, degnek: 1 }, ekSoz = null, ekVar = {}, ekNo = 0, varisBek = null;
+  /* 31–100: yeni düzenek, arkadaş ve varış sesleri. Paketler (2: 31–60, 3: 61–100) ilk gerektiğinde okunur; yalnız bölümde geçen sesler çözülü durur (kal: eskileri silme, önden hazırlık) */
+  var EKD = { araba: 2, yayli: 2, kabarcik: 2, balina: 2, gayzer: 2, kaydirak: 2, gezegen: 2, dolap: 2, cekic: 2, buyut: 2, degnek: 2,
+    degirmen: 3, makara: 3, nilufer: 3, su: 3, davul: 3, trompet: 3, sarmasik: 3, hortum: 3, kutuk: 3, palamut: 3, bambu: 3, fener: 3, disli: 3, bant: 3, hediye: 3, havai: 3 };
+  var EKA = { robot: 2, ahtapot: 2, dino: 2, uzayli: 2, fil: 2, tekboynuz: 2, inek: 3, kurbaga: 3, kedi: 3, aslan: 3, sincap: 3, panda: 3, kirpi: 3, tilki: 3 }, ekSoz = {}, ekVar = {}, ekNo = 0, varisBek = null;
   function ekHata(e) { MV.hata(e, 'yeni sesler'); }
-  function yeniMi(ad) { return !!MV.BIYOM && MV.BIYOM.indexOf(ad) >= 6; }
+  function dunyaPaketi(ad) { var i = MV.BIYOM ? MV.BIYOM.indexOf(ad) : -1; return i >= 12 ? 3 : i >= 6 ? 2 : 0; }
+  async function ekPaket(p) { if (!await (ekSoz[p] || (ekSoz[p] = betik('efekt' + p))) || !window['SES_EFEKT' + p]) { ekSoz[p] = null; return null; } return window['SES_EFEKT' + p]; }
   async function ekGetir(d, by, kal) {
-    if (!az || !d) return; var no = kal ? ekNo : ++ekNo, on = (d.duzenek || []).filter(function (q) { return EKD[q.t]; }).map(function (q) { return 'dz_' + q.t + '_'; });
-    if (yeniMi(by)) on.unshift('varis_' + by); else if (!on.length && !ekSoz) return; turler(d).forEach(function (a) { on.push('sev_' + a, 'mah_' + a); });
-    if (!await (ekSoz || (ekSoz = betik('efekt2'))) || !window.SES_EFEKT2) { ekSoz = null; return; } if (no !== ekNo) return;
-    var L = [], tut = {}; on.forEach(function (o) { Object.keys(SES_EFEKT2).forEach(function (k) { if (k.indexOf(o) === 0 && !tut[k]) { tut[k] = 1; if (!T[k]) L.push(k); } }); });
+    if (!az || !d) return; var no = kal ? ekNo : ++ekNo, P = { 2: [], 3: [] }, w = dunyaPaketi(by), L = [], tut = {};
+    if (w) P[w].push('varis_' + by); (d.duzenek || []).forEach(function (q) { var p = EKD[q.t]; if (p) P[p].push('dz_' + q.t + '_'); }); turler(d).forEach(function (a) { var p = EKA[a]; if (p) P[p].push('sev_' + a, 'mah_' + a); });
+    for (var p = 3; p > 1; p--) {
+      if (!P[p].length) continue; var S = await ekPaket(p); if (no !== ekNo) return; if (!S) continue;
+      P[p].forEach(function (o) { Object.keys(S).forEach(function (k) { if (k.indexOf(o) === 0 && !tut[k]) { tut[k] = 1; if (!T[k]) L.push([k, S[k]]); } }); });
+    }
     if (!kal) Object.keys(ekVar).forEach(function (k) { if (!tut[k]) { delete T[k]; delete ekVar[k]; } });
     for (var i = 0; i < L.length; i += 4) {
-      await nefes(0); if (no !== ekNo) return; await Promise.all(L.slice(i, i + 4).map(async function (k) { var b = await coz(SES_EFEKT2[k], 44100); if (b) { T[k] = b; bas[k] = baslangic(b); ekVar[k] = 1; } }));
+      await nefes(0); if (no !== ekNo) return; await Promise.all(L.slice(i, i + 4).map(async function (q) { var k = q[0], b = await coz(q[1], 44100); if (b) { T[k] = b; bas[k] = baslangic(b); ekVar[k] = 1; } }));
       if (varisBek && T['varis_' + varisBek.ad]) { var v = varisBek; varisBek = null; if (v.ad === biyom && mod === 'oyun' && simdi() - v.t < 2.5) cal('varis_' + v.ad, { kaz: .85, sabit: true }); }
     }
   }
@@ -50,7 +55,7 @@
     var a = await coz(M.a, 32000); M.a = null; await nefes(0); var b = await coz(M.b, 32000); if (!a || !b) return false; mz.sure[ad] = M.s; mz.vur[ad] = M.v; T['m_' + ad + '_b'] = b; T['m_' + ad + '_a'] = a; return true;
   }
   async function dunyaGetir(ad) {
-    if (!basladi || !window.SES_EFEKT) return; var no = ++dunyaNo; await muzikGetir(ad); var o = 'ortam_' + ad; if (yeniMi(ad)) await (ekSoz || (ekSoz = betik('efekt2'))); var ob = SES_EFEKT[o] || window.SES_EFEKT2 && SES_EFEKT2[o]; if (!T[o] && ob) { await nefes(0); T[o] = await coz(ob, 32000); }
+    if (!basladi || !window.SES_EFEKT) return; var no = ++dunyaNo; await muzikGetir(ad); var o = 'ortam_' + ad; var w = dunyaPaketi(ad), S = w && await ekPaket(w), ob = SES_EFEKT[o] || S && S[o]; if (!T[o] && ob) { await nefes(0); T[o] = await coz(ob, 32000); }
     if (no !== dunyaNo) return; Object.keys(T).forEach(function (k) { if (/^(m|ortam)_/.test(k) && k.indexOf('m_menu') && k.indexOf('m_' + biyom) && k !== 'ortam_' + biyom) delete T[k]; }); // eski dünyanın sesleri bellekten (çalan ses kendi bitince)
   }
   var sozSira = [];
@@ -145,18 +150,28 @@
   MV.on('dugme', function (v) { cal('dugme_bas', { kaz: .9, x: v.x, sabit: true }); var d = O.veri && O.veri.duzenek || []; if (d.some(function (q) { return q.t === 'kapi'; })) { cal('kapi', { kaz: .8, gecik: .22, x: v.x }); if (ilkKez('dugme')) soyle('dugme1', { onem: 2, omur: 3, gecik: .9, ara: 1 }); } });
   MV.on('kopar', function (v) { cal('ipkop', { kaz: .85, x: v.x }); });
 
-  /* yeni düzenekler (31–60): olay 'duzenek' {t, ne, x, y, guc?, kat?} → dz_<t>_<ne>. kaz gürlük, yer müzikte açılan yer, ara en sık, kik Pırıl kıkırdar */
+  /* yeni düzenekler (31–100): olay 'duzenek' {t, ne, x, y, guc?, kat?, sira?, n?} → dz_<t>_<ne>. kaz gürlük, yer müzikte açılan yer, ara en sık, kik Pırıl kıkırdar */
   var DZ = {
     araba_calis: { kaz: .8, yer: .5, kik: .5 }, araba_dur: { kaz: .6, sus: 'dz_araba_calis' }, yayli_yakala: { kaz: .75 }, yayli_firlat: { kaz: .95, yer: .3, kik: .2, sus: 'dz_yayli_yakala' },
     kabarcik_gir: { kaz: .85, yer: .4, kik: .4 }, kabarcik_patla: { kaz: .85, sus: 'dz_kabarcik_gir' }, balina_yut: { kaz: .9, yer: .5 }, balina_puskur: { kaz: .9, yer: .5, kik: .35 }, gayzer_fokur: { kaz: .8 }, gayzer_fiskir: { kaz: .85, yer: .8, kik: .5 },
     kaydirak_kay: { kaz: .85, yer: .5, kik: .6, ara: .6 }, gezegen_cek: { kaz: .75, yer: .4, ara: 1 }, dolap_don: { kaz: .5, gecik: .45, ara: 2 }, cekic_vur: { kaz: .9, yer: .5, ara: .15 }, cekic_can: { kaz: .9, yer: .8, sabit: true, sus: 'dz_cekic_vur' },
-    buyut_buyu: { kaz: .85, yer: .6, kik: .7, sabit: true, ara: .3 }, buyut_kucul: { kaz: .8, yer: .5, kik: .6, sabit: true, ara: .3 }, degnek_sihir: { kaz: .85, yer: .8, kik: .8, sabit: true }
+    buyut_buyu: { kaz: .85, yer: .6, kik: .7, sabit: true, ara: .3 }, buyut_kucul: { kaz: .8, yer: .5, kik: .6, sabit: true, ara: .3 }, degnek_sihir: { kaz: .85, yer: .8, kik: .8, sabit: true },
+    degirmen_vur: { kaz: .85, yer: .4, kik: .45, ara: .3 }, makara_don: { kaz: .75, yer: .4, ara: .8 }, makara_dur: { kaz: .7, sus: 'dz_makara_don', ara: .3 }, nilufer_hopla: { kaz: .9, yer: .3, kik: .3 }, su_sek: { kaz: .85, yer: .2, sabit: true, ara: .08 }, su_yuz: { kaz: .75, yer: .3, ara: .25 },
+    davul_cal: { kaz: .95, yer: .3, sabit: true, ara: .1 }, davul_tamam: { kaz: .9, yer: 1.6, gecik: .25, sabit: true, ara: 1 }, trompet_yut: { kaz: .8, yer: .3 }, trompet_ufle: { kaz: .9, yer: .7, kik: .6, sabit: true, sus: 'dz_trompet_yut' },
+    sarmasik_tut: { kaz: .8, yer: .3 }, sarmasik_birak: { kaz: .85, yer: .4, kik: .35, sus: 'dz_sarmasik_tut' }, hortum_dolu: { kaz: .8, yer: .4 }, hortum_fiskir: { kaz: .85, yer: .8, kik: .7, sus: 'dz_hortum_dolu' },
+    kutuk_gir: { kaz: .8, yer: .4 }, kutuk_cik: { kaz: .9, yer: .3, kik: .35, sus: 'dz_kutuk_gir' }, palamut_sars: { kaz: .75, yer: .3, ara: .5 }, palamut_dus: { kaz: .7, yer: .2, ara: .06 },
+    bambu_egil: { kaz: .8 }, bambu_firlat: { kaz: .9, yer: .3, kik: .3, sus: 'dz_bambu_egil' }, fener_yan: { kaz: .8, yer: .5, sabit: true, ara: .3 }, fener_kalk: { kaz: .8, yer: .8, gecik: .1, sabit: true, ara: .5 },
+    disli_don: { kaz: .5, gecik: .3, ara: 1.5 }, bant_calis: { kaz: .6, gecik: .15, ara: 1.2 }, bant_dur: { kaz: .6, sus: 'dz_bant_calis', ara: .5 }, hediye_ac: { kaz: .9, yer: .6, kik: .4, sabit: true }, havai_fitil: { kaz: .8, yer: .4, ara: .3 }, havai_ac: { kaz: .85, yer: 1, kik: .5, sabit: true, sus: 'dz_havai_fitil', ara: .15 }
   };
+  var PERDE = [1, 1.26, 1.498, 1.682, 2];
   function kes(ad, sn) { if (!c) return; var t = c.currentTime; canli.forEach(function (z) { if (z.ad === ad) try { z.k.gain.setTargetAtTime(0, t, sn); z.s.stop(t + sn * 6); } catch (e) { } }); }
   MV.on('duzenek', function (v) {
-    var ne = v.t + '_' + v.ne; if (ne === 'buyut_buyu' && v.kat < 1) ne = 'buyut_kucul'; var q = DZ[ne]; if (!q) return; if (v.t !== 'dolap' && v.t !== 'gezegen') O.vurdu = true; // düzeneği kullanan uçuş 'ıskaladı' sayılmaz
-    if (q.sus) kes(q.sus, .05); var g = v.t === 'cekic' && v.guc !== undefined ? kis(v.guc, .2, 1) : 1; cal('dz_' + ne, { kaz: q.kaz * (.55 + .45 * g), hiz: .78 + .22 * g, sabit: q.sabit, x: v.x, y: v.y, gecik: q.gecik, ara: q.ara || .12 });
+    var ne = v.t + '_' + v.ne; if (ne === 'buyut_buyu' && v.kat < 1) ne = 'buyut_kucul'; var q = DZ[ne]; if (!q) return; if (v.t !== 'dolap' && v.t !== 'gezegen' && v.t !== 'disli' && v.t !== 'bant' && ne !== 'su_yuz') O.vurdu = true; // düzeneği kullanan uçuş 'ıskaladı' sayılmaz
+    if (q.sus) kes(q.sus, .05); var g = v.t === 'cekic' && v.guc !== undefined ? kis(v.guc, .2, 1) : 1, h = .78 + .22 * g, gur = .55 + .45 * g;
+    if (ne === 'davul_cal') { h = PERDE[((v.sira || 1) - 1) % 5]; gur = .5 + .5 * kis(v.guc === undefined ? 1 : v.guc, 0, 1); } else if (ne === 'su_sek') h = 1 + .12 * kis((v.n || 1) - 1, 0, 3); // her davulun kendi notası; taş sektikçe incelir
+    cal('dz_' + ne, { kaz: q.kaz * gur, hiz: h, sabit: q.sabit, x: v.x, y: v.y, gecik: q.gecik, ara: q.ara || .12 });
     if (q.yer) yerAc(.55, q.yer); if (q.kik) cal('piril_kikir', { kaz: .35, x: v.x, gecik: q.kik, ara: 2.5 });
+    if (ne === 'davul_tamam') { cal('feza_sevin', { kaz: .4, x: -2, gecik: 1.1, ara: 2 }); if ((O.veri && O.veri.duzenek || []).some(function (k) { return k.t === 'kapi' && k.id === v.id; })) cal('kapi', { kaz: .8, gecik: .4, x: v.x }); }
     if (ne === 'cekic_can') { cal('feza_sevin', { kaz: .4, x: -2, gecik: .7, ara: 2 }); if ((O.veri && O.veri.duzenek || []).some(function (k) { return k.t === 'kapi'; })) cal('kapi', { kaz: .8, gecik: .3, x: v.x }); }
   });
 
@@ -178,7 +193,7 @@
   });
   MV.on('yardim', function (v) { var y = v.seviye >= 2 ? 2 : 1; if (O.yarT === O.tekrar) return; O.yarT = O.tekrar; cal('parla', { kaz: .75, sabit: true }); if (O.yar !== y || O.tekrar % 3 === 0) soyle('yardim' + y, { onem: 3, omur: 6, gecik: .9, ara: .6 }); O.yar = y; }); // her uçuşta gelir; turda bir kez duyulur
   MV.on('cokus', function (v) { if (simdi() - cokT > 3.2) { O.zorla = true; cokuyor(-1, (O.veri && O.veri.blok && O.veri.blok[0] || {}).m || 'tahta', simdi(), v.x); } });
-  var BIT = ['bitti1', 'ovgu2', 'bitti2', 'ovgu5', 'bitti3', 'ovgu1', 'ovgu4', 'ovgu3'], bitN = 0, AKT = { kumsal: -2, seker: 3, oyuncak: 2, deniz: 1, dino: -3, uzay: -1, lunapark: -1, masal: 1 };
+  var SONDUNYA = 20, BIT = ['bitti1', 'ovgu2', 'bitti2', 'ovgu5', 'bitti3', 'ovgu1', 'ovgu4', 'ovgu3'], bitN = 0, AKT = { kumsal: -2, seker: 3, oyuncak: 2, deniz: 1, dino: -3, uzay: -1, lunapark: -1, masal: 1, ciftlik: 2, golet: 0, muzik: -2, safari: 2, guz: 3, bambu: -1, atolye: 3, dogum: 1 };
   MV.on('kurtuldu', function (v) {
     O.bitti = true; O.ucuyor = false; var h = Math.pow(2, (AKT[biyom] || 0) / 12), son = O.no % 5 === 0; cal('kurtuldu', { kaz: .9, sabit: true, gecik: .5, hiz: h }); yerAc(.1, 3.3, .6); cal('alkis', { kaz: .55, gecik: 2.2 }); [.7, 1.2, 1.9].forEach(function (g) { cal('konfeti', { kaz: rs(.3, .5), gecik: g }); });
     cal('feza_sevin', { kaz: .5, gecik: 1.1 }); cal('piril_sevin', { kaz: .55, gecik: 1.7 }); cal('bilbo_sevin', { kaz: .5, gecik: 2.4 }); sozSil(/./); soz.dizi = null;
@@ -186,19 +201,19 @@
   });
   MV.on('dunyaBitti', function (v) {
     var b = MV.BIYOM && MV.BIYOM[v.dunya - 1] || biyom || 'cayir', g = Math.max(0, (sonCal.kurtuldu || -9) + 3.4 - (c ? c.currentTime : 0)); O.bitti = true; cal('senlik', { kaz: .9, sabit: true, gecik: g }); yerAc(.1, g + 6, .8); for (var i = 0; i < 6; i++) cal('konfeti', { kaz: rs(.25, .5), gecik: g + .3 + i * .7 + rs(0, .3) }); cal('alkis', { kaz: .6, gecik: g + 4.6 });
-    ['piril_sevin', 'feza_sevin', 'bilbo_sevin'].concat(turler(O.veri).slice(0, v.dunya >= 12 ? 4 : 2).map(function (a) { return 'sev_' + a; })).forEach(function (a, i) { cal(a, { kaz: .5, gecik: g + 1.2 + i * .75 }); });
-    if (v.dunya >= 12) soyleDizi(['final1', 'final2', 'final3'], { onem: 3, omur: 14, gecik: g + 1.1, ara: .5 }); else soyle('bitti_' + b, { onem: 3, omur: 14, gecik: g + 1.1, ara: .5 });
+    ['piril_sevin', 'feza_sevin', 'bilbo_sevin'].concat(turler(O.veri).slice(0, v.dunya >= SONDUNYA ? 4 : 2).map(function (a) { return 'sev_' + a; })).forEach(function (a, i) { cal(a, { kaz: .5, gecik: g + 1.2 + i * .75 }); });
+    if (v.dunya >= SONDUNYA) soyleDizi(['final1', 'final2', 'final3'], { onem: 3, omur: 14, gecik: g + 1.1, ara: .5 }); else soyle('bitti_' + b, { onem: 3, omur: 14, gecik: g + 1.1, ara: .5 });
     var s = O.no && MV.bolum && MV.bolum(O.no + 1); if (s && s.no === O.no + 1) ekGetir(s, s.biyom, true).catch(ekHata); // sıradaki dünyanın sesleri önden
   });
 
   /* ---------- bölüm başı, menü, düğmeler ---------- */
   /* bölüm verisinde kayıtlı söz yazmıyorsa: bölümün fikrine uyan düşündürücü söz (aynı söz en çok iki bölümde) */
-  var FIKIR = { 1: 'dus1', 2: 'dus3', 3: 'dus7', 4: 'dus4', 5: 'buyuk2', 20: 'buyuk2', 21: 'ip_kapi', 22: 'ip_ruzgar', 23: 'dus2', 24: 'dus5', 25: 'dus6', 26: 'ip_portal', 27: 'ip_balon', 28: 'ip_ip', 29: 'dus5', 30: 'dus6' }; for (var fi = 31; fi <= 60; fi++) FIKIR[fi] = 'b' + fi;
+  var FIKIR = { 1: 'dus1', 2: 'dus3', 3: 'dus7', 4: 'dus4', 5: 'buyuk2', 20: 'buyuk2', 21: 'ip_kapi', 22: 'ip_ruzgar', 23: 'dus2', 24: 'dus5', 25: 'dus6', 26: 'ip_portal', 27: 'ip_balon', 28: 'ip_ip', 29: 'dus5', 30: 'dus6' }; for (var fi = 31; fi <= 100; fi++) FIKIR[fi] = 'b' + fi;
   function bolumSozu(d, no) { var s = d && d.soz; return s && sozVar(s) ? s : FIKIR[no] && sozVar(FIKIR[no]) ? FIKIR[no] : null; }
   var gor = {}, sonNo = 0; try { if (!MV.sessiz) gor = JSON.parse(localStorage.getItem('pirilSoz')) || {}; } catch (e) { gor = {}; }
   function gorYaz() { try { if (!MV.sessiz) localStorage.setItem('pirilSoz', JSON.stringify(gor)); } catch (e) { } }
   function turler(v) { return (v && v.arkadas || []).map(function (a) { return a.tur; }); }
-  function yeniTanitim(v) { // 31–60'ın yeni düzeneği ilk kez görülüyor: bölüm sözünden önce gelir (bölüm sözü 2. yeniden kuruluşta yine söylenir)
+  function yeniTanitim(v) { // 31–100'ün yeni düzeneği ilk kez görülüyor: bölüm sözünden önce gelir (bölüm sözü 2. yeniden kuruluşta yine söylenir)
     var L = (v.duzenek || []).filter(function (d) { return EKD[d.t]; }).map(function (d) { return d.t; }); if (v.cekim && v.cekim < 1) L.unshift('cekim'); for (var i = 0; i < L.length; i++) if (sozVar('ip_' + L[i]) && !gor['ip_' + L[i]]) return 'ip_' + L[i]; return null;
   }
   function tanitim(v) { // bölümde ilk kez görülen düzenek ya da malzeme
@@ -208,7 +223,7 @@
     var d = v.veri || {}, yeniDunya = v.biyom !== biyom, yeni = v.no !== sonNo, geldi = mod !== 'oyun' && mod !== 'durdu'; mod = 'oyun'; biyom = v.biyom || d.biyom || biyom; sonNo = v.no; blokT = {}; cokT = -99; uc = null; ger.tut = false;
     O = { no: v.no, veri: d, ilkBolum: v.no === 1 && !gor.ogrendi, kalan: turler(d), tekrar: 0, pop: 0, ucuyor: false, vurdu: false, iska: 0, hareket: simdi() + 6, sesT: simdi() + rs(6, 10), bekSoz: 0, bitti: false, ogret: false };
     ekGetir(d, biyom).catch(ekHata); if (yeniDunya) { dunyaGetir(biyom).catch(function (e) { MV.hata(e, 'dünya sesi'); }); } if (!yeni && !geldi) return; sozSus();
-    varisBek = null; if (yeniDunya && !cal('varis_' + biyom, { kaz: .85, sabit: true, gecik: .15 }) && yeniMi(biyom)) varisBek = { ad: biyom, t: simdi() }; if (v.no % 5 === 0) cal('buyuk', { kaz: .8, sabit: true, gecik: yeniDunya ? 1.6 : .4 });
+    varisBek = null; if (yeniDunya && !cal('varis_' + biyom, { kaz: .85, sabit: true, gecik: .15 }) && dunyaPaketi(biyom)) varisBek = { ad: biyom, t: simdi() }; if (v.no % 5 === 0) cal('buyuk', { kaz: .8, sabit: true, gecik: yeniDunya ? 1.6 : .4 });
     var L = [], s = bolumSozu(d, v.no) || (v.no % 5 === 0 ? sirayla('buyuk', 2) : tanitim(d)), a = O.kalan[0], yt = yeniTanitim(d);
     if (O.ilkBolum) L = ['tan_piril', 'hikaye2', 'cek1']; else {
       if (yeniDunya && biyom !== 'cayir' || yeniDunya && v.no > 1) L.push('dunya_' + biyom); if (v.no === 2 && ilkKez('feza')) L.push('tan_feza'); if (v.no === 3 && ilkKez('bilbo')) L.push('tan_bilbo');

@@ -62,6 +62,7 @@
   /* ---------- kadrajlar: hepsi bölümün gerçek sınırlarından (blok, arkadaş, yıldız, düzenek) hesaplanır ---------- */
   /* ek düzeneklerin (31–60) kapladığı yerler: [x0,x1,y0,y1] kutuları; eski türlerde null */
   const EKK = {
+    sarmasik: v => [[v.x - 2, v.x + 2, v.y - v.boy - 1, v.y + 1.6]], hortum: v => { const s = v.yon === -1; return [[v.x - v.w / 2 - (s ? .9 : 0), v.x + v.w / 2 + (s ? 0 : .9), v.y - v.h / 2, v.y + v.h / 2 + .6]]; },
     araba: v => [[v.x - v.w / 2, v.x + v.w / 2, v.y - v.h / 2, v.y + v.h / 2 + .3]], yayli: v => [[v.x - v.w / 2, v.x + v.w / 2, v.y - v.h / 2, v.y + v.h / 2 + .3]],
     kabarcik: v => [[v.x - v.r, v.x + v.r, v.y - v.r, v.y + v.yuk + v.r]], balina: v => [[v.x - v.w / 2 - .2, v.x + v.w / 2 + .2, v.y - v.h / 2, v.y + v.h / 2 + .8]],
     gayzer: v => [[v.x - v.w / 2 - .7, v.x + v.w / 2 + .7, v.y, v.y + v.h * .55]], gezegen: v => [[v.x - v.r - .3, v.x + v.r + .3, v.y - v.r - .3, v.y + v.r + .3]],
@@ -153,23 +154,23 @@
   function pDurum(a, v) { pk.durum = a; cagir(P, 'durum', a, v); }
 
   /* ek düzeneklerin olayları. Pırıl'ı taşıyan/fırlatan düzenekte kamera Pırıl'ı bırakmaz (tkp); kuleyi oynatanlarda kule izlenir */
-  const TASIR = { yakala: 1, firlat: 2, gir: 1, patla: 2, yut: 1, puskur: 2, kay: 2, cek: 1, buyu: 1 }, KULEDE = { calis: 1, fokur: 1, fiskir: 1, can: 1, vur: 1, sihir: 1 }; let tkp = 0, poz = 0;
+  const TASIR = { yakala: 1, firlat: 2, gir: 1, patla: 2, yut: 1, puskur: 2, kay: 2, cek: 1, buyu: 1, hopla: 2, sek: 2, ufle: 2, cal: 2, tut: 1, birak: 2, cik: 2, egil: 1 }, KULEDE = { calis: 1, fokur: 1, fiskir: 1, can: 1, vur: 1, sihir: 1, dolu: 1, sars: 1, dus: 1, kalk: 1, fitil: 1, ac: 1, tamam: 1, don: 1 }; let tkp = 0, poz = 0;
   function ekOlay(v) {
-    const g = DZ(v.duzenek), u = O.d.ucan, n = TASIR[v.ne], pir = !u || Math.hypot(v.x - u.g.x, v.y - u.g.y) < 5; // yaylı kutu tahta parçasını da fırlatır: o zaman kamera kulede kalır
+    const g = DZ(v.duzenek), u = O.d.ucan, n = v.ne === 'ac' && v.t === 'hediye' && v.piril ? 2 : TASIR[v.ne], pir = !u || Math.hypot(v.x - u.g.x, v.y - u.g.y) < 5; // yaylı kutu tahta parçasını da fırlatır: o zaman kamera kulede kalır
     if (n && pir) { tkp = 2.4; if (n > 1) poz = 2.4; } else if (n || KULEDE[v.ne] && (v.ne !== 'sihir' && v.ne !== 'vur' || !u || u.degdi)) hareketT = 1;
     if (v.ne === 'sihir') for (const i of v.bloklar || []) { const s = blk[i]; if (s && s.g) s.bek = .26; } // değneğin ışıltısı taşa varınca değişir
-    if (v.ne === 'can') { const id = O.d.duz[v.duzenek].v.id; duz.forEach(q => { if (q.o.t === 'kapi' && q.o.v.id === id && q.g) cagir(q.g, 'ac'); }); cagir(B, 'durum', 'sevin'); }
+    if (v.ne === 'can' || v.ne === 'tamam') { const id = O.d.duz[v.duzenek].v.id; duz.forEach(q => { if (q.o.t === 'kapi' && q.o.v.id === id && q.g) cagir(q.g, 'ac'); }); cagir(B, 'durum', 'sevin'); }
     if (v.ne === 'calis' || v.ne === 'fiskir') K.sars(.22);
     if (g) cagir(g, 'vur', v);
   }
-  const balinada = () => { for (const q of duz) if (q.o.t === 'balina' && q.o.durum === 1 && q.o.ic > .3) return true; return false; };
+  const balinada = () => { for (const q of duz) if (q.o.gizle || q.o.t === 'balina' && q.o.durum === 1 && q.o.ic > .3 || q.o.t === 'trompet' && q.o.durum === 1 && q.o.pir && q.o.ic > .3) return true; return false; };
 
   /* ---------- fizik olayları ---------- */
   const DZ = i => duz[i] && duz[i].g;
   /* art arda kurtulanlar iç içe inmez: aynı anda inenler arasında en az bir gövde boyu boşluk */
   /* yerde duran kalın ek düzenekler (gayzer havuzu, araba, balina…): arkadaş içlerine inmez, içlerinden geçmez */
-  const YERDE = { gayzer: 1, araba: 1, balina: 1, yayli: 1, cekic: 1, gezegen: 1 };
-  function engel(x0, x1) { for (const q of duz) { const o = q.o; if (!YERDE[o.t]) continue; if (o.t === 'araba' && o.g) { if (o.g.x0 < x1 && o.g.x1 > x0 && o.g.y0 < 1.8) return true; continue; } for (const k of ekKutu(o)) if (k[2] < 1.8 && k[0] < x1 && k[1] > x0) return true; } return false; }
+  const YERDE = { gayzer: 1, araba: 1, balina: 1, yayli: 1, cekic: 1, gezegen: 1, nilufer: 1, davul: 1, trompet: 1, hortum: 1, hediye: 1 };
+  function engel(x0, x1) { for (const q of duz) { const o = q.o; if (!YERDE[o.t]) continue; if (o.t === 'araba' && o.g) { if (o.g.x0 < x1 && o.g.x1 > x0 && o.g.y0 < 1.8) return true; continue; } for (const k of ekKutu(o) || []) if (k[2] < 1.8 && k[0] < x1 && k[1] > x0) return true; } return false; }
   function arabadanKac(x, dt) { for (const q of duz) { const g = q.o.t === 'araba' && q.o.g; if (g && g.y0 < 1.8 && g.x0 < x + .9 && g.x1 > x - .9) return (x > g.x ? 3.2 : -3.2) * dt; } return 0; } // araba üstüne gelirse kenara çekilir
   function inisYeri(a) { const L = ark.filter(s => s !== a && (s.as === 'dus' || s.as === 'in' || s.as === 'yerde' || s.as === 'mahsur' && !s.a.kurtuldu && s.y < 3)).map(s => s.as === 'mahsur' ? s.x : s.lx); if (engel(a.x - .85, a.x + .85)) for (let i = 1; i < 24; i++) for (const y of [1, -1]) { const x = a.x + y * i * .45; if (x > 3 && x < bx - 2.5 && !engel(x - .85, x + .85) && L.every(q => Math.abs(q - x) >= 1.85)) return x; } for (const k of [0, 1.9, -1.9, 3.8, -3.8, 5.7, -5.7]) { const x = a.x + k; if (L.every(q => Math.abs(q - x) >= 1.85)) return x; } return a.x; }
   function olay(ad, v) {
@@ -295,7 +296,7 @@
     arkadaslar(dt, z, k); for (const s of blk) if (s.g && s.b.g.y0 < 6) golgeKoy(O.asama === 'kurul' ? s.x : s.cx, Math.max(0, s.b.g.y0), 0, (s.b.g.x1 - s.b.g.x0) * .56, .3);
     for (const s of blk) if (s.bek > 0 && a !== 'kurul') { s.bek -= dt; if (s.bek <= 0 && s.g) { malDegis(s, true); s.sis = .3; } }
     for (const s of blk) if (s.sis > 0 && s.g) { s.sis -= dt; s.g.grup.scale.setScalar(s.sis > 0 ? 1 + .22 * Math.sin(PI * s.sis / .3) : 1); }
-    if (d && a !== 'menu') for (const q of duz) { const v = q.o.v, G = q.o.g; if (!q.g || !q.g.grup.visible) continue; switch (q.o.t) { case 'araba': golgeKoy(G.x, Math.max(0, G.y0), 0, v.w * .55, .34); break; case 'balina': golgeKoy(v.x, Math.max(0, v.y - v.h / 2), 0, v.w * .48, .3); break; case 'yayli': golgeKoy(v.x, Math.max(0, v.y - v.h / 2), 0, v.w * .56, .32); break; case 'dolap': golgeKoy(v.x, 0, 0, v.r * .6, .3); break; case 'cekic': golgeKoy(v.x - v.w * .4, v.y, 0, v.w * .85, .32); break; case 'kabarcik': if (q.o.durum !== 2) golgeKoy(q.o.kx, Math.max(0, q.o.ky - v.r), 0, v.r * .7, .16); } }
+    if (d && a !== 'menu') for (const q of duz) { const v = q.o.v, G = q.o.g; if (!q.g || !q.g.grup.visible) continue; switch (q.o.t) { case 'araba': golgeKoy(G.x, Math.max(0, G.y0), 0, v.w * .55, .34); break; case 'balina': golgeKoy(v.x, Math.max(0, v.y - v.h / 2), 0, v.w * .48, .3); break; case 'yayli': golgeKoy(v.x, Math.max(0, v.y - v.h / 2), 0, v.w * .56, .32); break; case 'davul': if (v.y - v.h / 2 < 1.2) golgeKoy(v.x, 0, 0, v.w * .55, .3); break; case 'hediye': golgeKoy(v.x, Math.max(0, v.y - (v.h || v.w) / 2), 0, v.w * .56, .3); break; case 'dolap': golgeKoy(v.x, 0, 0, v.r * .6, .3); break; case 'cekic': golgeKoy(v.x - v.w * .4, v.y, 0, v.w * .85, .32); break; case 'kabarcik': if (q.o.durum !== 2) golgeKoy(q.o.kx, Math.max(0, q.o.ky - v.r), 0, v.r * .7, .16); } }
     for (const s of blk) if (s.g && s.g.guncelle) cagir(s.g, 'guncelle', dt, z); for (const y of yil) cagir(y.g, 'guncelle', dt, z);
     for (const q of duz) if (q.g) { const o = q.o; if ((o.t === 'salincak' || o.t === 'tahterevalli') && q.g.koy && o.blok) { const s = blk[o.blok.i]; q.g.koy(a === 'kurul' ? s.x : s.cx, a === 'kurul' ? s.y : s.cy, a === 'kurul' ? s.a : s.ca); } if (o.t === 'ruzgar') cagir(q.g, 'guc', o.icinde ? 1 : .45); cagir(q.g, 'guncelle', dt, z, o, d); }
     for (const q of ipl) if (q.g) { if (!q.kop && q.i.koptu) { q.kop = true; cagir(q.g, 'kop'); } if (!q.kop && !q.i.koptu && q.g.uclar) { const u = d.uclar(q.i); if (a === 'kurul') { const s = blk[q.i.yuk.i]; q.g.uclar(u.ax, u.ay, s.x, s.y + (s.b.v.h || s.b.v.w) / 2); } else q.g.uclar(u.ax, u.ay, u.bx, u.by); } cagir(q.g, 'guncelle', dt, z); }

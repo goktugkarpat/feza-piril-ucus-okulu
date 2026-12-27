@@ -111,3 +111,40 @@ def keman(m, g=.6, sure=1.0):
     f = hz(m); t = T(sure); y = 0
     for i, d in enumerate((-.005, .001, .006)): ph = 2 * np.pi * np.cumsum(f * (1 + d) * (1 + .004 * np.sin(2 * np.pi * (4.7 + .4 * i) * t + i) * np.clip(t / .3 - .3, 0, 1))) / SR; y = y + sum(np.sin(k * ph + k * 1.7 + i) / k ** 1.45 for k in range(1, 9) if f * k < 9000)
     return kenar(lp(y, 2800) * np.clip(t / .11, 0, 1) * np.clip((sure - t) / .2, 0, 1) * g * .33, .005, .06)
+# ---- 61–100. bölümlerin çalgıları (yeni sekiz dünya; yukarıdakilere dokunma: eski müzikler aynı kalsın)
+def banjo(m, g=.7):
+    """parlak, kuru, çabuk sönen tel; derili gövdede tınlar (çiftlik)"""
+    x = tel(m, g, .55, .85, .972, 21, .12); return kenar(hp(x + .8 * rez(x, 760, 2.5) + .4 * rez(x, 1900, 3), 200) * np.exp(-T(.55) * 3.5) * .75, .0005, .06)
+def gitar(m, g=.7, sure=1.3): x = tel(m, g, sure, .20, .9955, 31, .36); return kenar(lp(x, 2600) + .8 * rez(x, 210, 2) + .3 * rez(x, 430, 3), .001, .2) * .85   # naylon telli
+def klarnet(m, g=.6, sure=.6):
+    """yuvarlak, tahta sesli: tek sayılı tınılar (gölet)"""
+    f = hz(m); t = T(sure); e = np.clip(t / .04, 0, 1) * np.clip((sure - t) / .10, 0, 1); ph = 2 * np.pi * np.cumsum(f * (1 - .012 * np.exp(-t * 28)) * (1 + .004 * np.sin(2 * np.pi * 4.9 * t) * np.clip(t / .3 - .7, 0, 1))) / SR
+    return kenar(lp(np.sin(ph) + .05 * np.sin(2 * ph) + (.24 + .14 * g) * np.sin(3 * ph + .5) + .15 * g * np.sin(5 * ph + 1) + .06 * g * np.sin(7 * ph) + .015 * np.random.default_rng(int(m)).standard_normal(len(t)), 4800) * e * g * .85, .005, .04)
+def vibrafon(m, g=.6, sure=1.6): f = hz(m); t = T(sure); return kenar((np.sin(2 * np.pi * f * t) * np.exp(-t * 2.6) + .20 * g * np.sin(2 * np.pi * 3.98 * f * t) * np.exp(-t * 9) + .05 * np.sin(2 * np.pi * 9.9 * f * t) * np.exp(-t * 40)) * (1 + .20 * np.sin(2 * np.pi * 5.4 * t)) * g, .002, .2)
+def sordino(m, g=.7, sure=.4): x = pirinc(m, g, sure); return kenar(hp(.45 * x + 1.0 * rez(x, 1250, 2.2) + .5 * rez(x, 2300, 3), 260) * 1.2, .002, .03)   # kısık trompet: 'va va'
+def piyano(m, g=.6, sure=.5): f = hz(m); t = T(sure); return kenar(sum(a * np.sin(2 * np.pi * f * k * (1 + .0003 * k * k) * t + k) * np.exp(-t * (3 + 2.2 * k)) for k, a in ((1, 1), (2, .5), (3, .32 * g), (4, .2 * g), (5, .12 * g), (6, .07 * g)) if f * k < 12000) * np.clip((sure - t) / .07, 0, 1) * g * .7 + lp(np.random.default_rng(int(m)).standard_normal(len(t)), 900) * np.exp(-t * 130) * .12 * g, .001, .03)
+def balafon(m, g=.8):
+    """kabaklı ksilofon: tok başlar, hafifçe vızıldar (safari)"""
+    x = marimba(m, g, .55); return kenar(x + .16 * g * lp(hp(np.tanh(6 * x), 900), 3600) * np.exp(-T(.55)[:len(x)] * 12), .001, .05)
+def cembe(ne, g=.7):
+    """0 dip 'gun', 1 açık 'ton', 2 kenar 'şak'"""
+    r = np.random.default_rng(40 + ne); f, d, a, q = ((78, 10, .15, .5), (235, 20, .30, .35), (410, 38, .75, .18))[ne]; t = T(.34); return kenar(sweep(f * (1 + q * np.exp(-t * 45))) * np.exp(-t * d) * g + bp(r.standard_normal(len(t)), (200, 500, 1200)[ne], (1200, 2600, 5200)[ne], 1) * np.exp(-t * (90, 80, 55)[ne]) * a * g, .0008, .04)
+def akordeon(m, g=.6, sure=.6):
+    """yumuşak körüklü çalgı: hafifçe ayrı iki dil (sonbahar)"""
+    f = hz(m); t = T(sure); e = np.clip(t / .07, 0, 1) * np.clip((sure - t) / .10, 0, 1) * (1 - .12 * np.cos(2 * np.pi * t / max(sure, .4))); y = 0
+    for d, q in ((1, 1), (1.0055, .7), (.5, .16)): ph = 2 * np.pi * f * d * t; y = y + q * sum(a * np.sin(k * ph + .7 * k) for k, a in ((1, 1), (2, .5), (3, .38), (4, .2), (5, .16), (6, .08), (7, .06)) if f * k < 9000)
+    return kenar(lp(y, 2900) * e * g * .38, .006, .05)
+def koto(m, g=.6, sure=1.7):
+    """ipek telli: parlak çekiş, sonra telin ucu hafifçe esner (bambu)"""
+    x = tel(m, g, sure, .50, .9972, 51, .09); t = T(sure); i = np.clip(np.arange(len(x)) + SR * .00016 * np.sin(2 * np.pi * 5 * t) * np.clip(t / .25 - .5, 0, 1), 0, len(x) - 1); return kenar(hp(lp(np.interp(i, np.arange(len(x)), x), 5200), 140) * .9, .0008, .3)
+def neyimsi(m, g=.6, sure=.9):
+    """nefesli bambu flüt: alttan kayarak girer, nefesi duyulur"""
+    f = hz(m); t = T(sure); e = np.clip(t / .09, 0, 1) * np.clip((sure - t) / .20, 0, 1); v = (1 - .035 * np.exp(-t * 16)) * (1 + .009 * np.sin(2 * np.pi * 4.6 * t) * np.clip(t / .5 - .6, 0, 1)); ph = 2 * np.pi * np.cumsum(f * v) / SR; r = np.random.default_rng(int(m) + 70); h = bp(r.standard_normal(len(t)), f * .85, min(f * 2.6, 9000), 1)
+    return kenar((np.sin(ph) + .30 * np.sin(2 * ph + .3) + .08 * np.sin(3 * ph) + h * (.10 + .30 * np.exp(-t * 22))) * e * g * .85, .006, .06)
+def kase(m, g=.5, sure=5.0): f = hz(m); t = T(sure); return kenar(sum(a * np.sin(2 * np.pi * f * k * t) * (1 + .3 * np.sin(2 * np.pi * b * t)) * np.exp(-t * d) for k, a, d, b in ((1, 1, .8, .9), (2.74, .35, 1.3, 1.3), (5.2, .10, 2.4, 1.7))) * np.clip(t / .02, 0, 1) * g, .004, .8)   # çınlayan tas
+def cirt(g=.5, r=None, n=5, ara=.017): r = r or np.random.default_rng(61); y = np.zeros(n_(ara * n + .05)); [koy(y, bp(r.standard_normal(n_(.012)), 1600, 5200, 1) * np.exp(-T(.012) * 260), i * ara, .5 + .5 * i / n) for i in range(n)]; return kenar(y * g, .001, .02)   # çentikli tahta 'cırrt'
+def cinlak(f=2100, g=.5): t = T(.5); return kenar(sum(a * np.sin(2 * np.pi * f * k * t) * np.exp(-t * d) for k, a, d in ((1, 1, 11), (1.48, .5, 15), (2.37, .3, 24))) * g * .6, .001, .08)   # pirinç 'tın'
+def puf(g=.5, r=None, sn=.22): r = r or np.random.default_rng(62); t = T(sn); return kenar(bp(r.standard_normal(len(t)), 900, 4800, 1) * np.clip(t / .025, 0, 1) * np.exp(-t * 15) * g, .004, .05)   # minik buhar 'pıf'
+def islik(m, g=.6, sure=.5): f = hz(m); t = T(sure); e = np.clip(t / .035, 0, 1) * np.clip((sure - t) / .08, 0, 1); ph = 2 * np.pi * np.cumsum(f * (1 - .05 * np.exp(-t * 32)) * (1 + .008 * np.sin(2 * np.pi * 5.6 * t) * np.clip(t / .2 - .4, 0, 1))) / SR; return kenar((np.sin(ph) + .06 * np.sin(2 * ph) + .06 * bp(np.random.default_rng(int(m)).standard_normal(len(t)), f * .9, f * 1.5, 1)) * e * g, .004, .04)
+def firca(g=.5, r=None, sn=.3): r = r or np.random.default_rng(63); t = T(sn); return kenar(bp(r.standard_normal(len(t)), 1800, 8500, 1) * np.sin(np.pi * np.clip(t / sn, 0, 1)) ** 1.5 * g * .5, .01, .05)
+def tabak(g=.5, r=None): r = r or np.random.default_rng(64); t = T(.6); return kenar(sum(np.sin(2 * np.pi * f * t + i) for i, f in enumerate((3310, 4170, 5230, 6410, 7770, 9100))) * np.exp(-t * 9) * .07 * g + hp(r.standard_normal(len(t)), 6500) * np.exp(-t * 14) * .10 * g, .001, .1)   # caz tabağı 'tıss'

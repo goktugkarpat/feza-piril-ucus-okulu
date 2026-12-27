@@ -9,7 +9,7 @@ Kaybetmek, ceza ya da süre baskısı yok; ıskalayınca Pırıl gülerek silkin
 
 ![Açılış ekranı](ekran/baslik.jpg)
 
-## On iki dünya, 60 bölüm
+## Yirmi dünya, 100 bölüm
 
 Her dünyanın kendi müziği, kuleleri ve kurtarılacak arkadaşı var. Beşinci bölümler dev kulelerdir.
 
@@ -27,6 +27,14 @@ Her dünyanın kendi müziği, kuleleri ve kurtarılacak arkadaşı var. Beşinc
 | Uzay | Ay üssü, gezegenlerin arasından kıvrılan yollar, üç katlı roket | Sevimli uzaylı |
 | Lunapark | Dönme dolap, çanlı güç kulesi, sakız makinesi | Yavru fil |
 | Masal şatosu | Büyüten halka, sihirli değnek, büyük şenlik | Tek boynuzlu at |
+| Çiftlik | Yel değirmeni, kuyudan çekilen makara, uçan ahır | Yavru inek |
+| Nilüfer göleti | Zıplatan nilüferler, suda sekme, göl şatosu | Kurbağa |
+| Müzik diyarı | Uyuyan dev davul, üfleyen trompet, orkestra şatosu | Yavru kedi |
+| Safari | Sallanan sarmaşık, su püskürten fil, Aslan Kayası | Yavru aslan |
+| Sonbahar ormanı | Kütük tüneller, palamut yağmuru, meşe kalesi | Sincap |
+| Bambu bahçesi | Fırlatan bambu, uyanan fenerler, panda sarayı | Panda |
+| Mucit atölyesi | Dev çarklar, yürüyen bantlar, büyük makine | Kirpi |
+| Doğum günü adası | Hediye kutuları, havai fişekler, büyük doğum günü | Yavru tilki |
 
 | | |
 |---|---|
@@ -36,10 +44,17 @@ Her dünyanın kendi müziği, kuleleri ve kurtarılacak arkadaşı var. Beşinc
 | ![Oyuncak odası](ekran/oyuncak.jpg) | ![Deniz altı](ekran/deniz.jpg) |
 | ![Dinozor vadisi](ekran/dino.jpg) | ![Uzay](ekran/uzay.jpg) |
 | ![Lunapark](ekran/lunapark.jpg) | ![Masal şatosu](ekran/masal.jpg) |
+| ![Çiftlik](ekran/ciftlik.jpg) | ![Nilüfer göleti](ekran/golet.jpg) |
+| ![Müzik diyarı](ekran/muzik.jpg) | ![Safari](ekran/safari.jpg) |
+| ![Sonbahar ormanı](ekran/guz.jpg) | ![Bambu bahçesi](ekran/bambu.jpg) |
+| ![Mucit atölyesi](ekran/atolye.jpg) | ![Doğum günü adası](ekran/dogum.jpg) |
 
 Bölümler parmakla kaydırılan resimli bir haritada durur; kurtarılan arkadaşlar kendi adalarında el sallar.
+Üstteki kitap düğmesi yirmi dünyanın hepsini tek ekranda gösteren albümü açar; bir karta dokununca Pırıl o dünyaya uçar.
 
-![Harita](ekran/harita.jpg)
+| | |
+|---|---|
+| ![Harita](ekran/harita.jpg) | ![Dünyalar albümü](ekran/album.jpg) |
 
 ## Kuleler ve düzenekler
 
@@ -48,6 +63,7 @@ Bütün kuleler gerçekten devrilir; hiçbiri ötekine benzemez. Bazılarında �
 - **Bloklar:** tahta kırılır, buz kayar ve çatlar, taş ağırdır, jöle zıplatır, bulut hafiftir, balon yukarı çeker ve patlar.
 - **Düzenekler:** zıplatan mantar, üfleyen bulut, ipe asılı yükler, salıncak, tahterevalli, düğmeyle açılan kapı, birinden girip ötekinden çıkılan gökkuşağı halkaları.
 - **Yeni dünyaların düzenekleri:** kurmalı araba, yaylı kutu, yukarı taşıyan kabarcık, yutup püskürten balina, gayzer, dinozor kaydırağı, kendine çeken gezegenler, dönme dolap, çanlı güç kulesi, büyüten ve küçülten halka, taşı buluta çeviren değnek.
+- **61–100. bölümlerin düzenekleri:** yel değirmeni, makara, nilüfer, suda sekme, davul, trompet, sarmaşık, fil hortumu, kütük tünel, palamut ağacı, bambu, fener, çark, yürüyen bant, hediye kutusu, havai fişek.
 - **Yıldızlar:** her bölümde üç tane var; biri hep zor yerdedir.
 
 | | |
@@ -78,7 +94,7 @@ Bütün kuleler gerçekten devrilir; hiçbiri ötekine benzemez. Bazılarında �
 
 - İlk dünya kolaydır; sonraki dünyalar giderek daha çok düşündürür ve birkaç deneme isteyebilir. Aynı çekiş hep aynı sonucu verir, yani denedikçe öğrenilir.
 - **Ses ayarı:** açılıştaki ayar düğmesinde ve durdurma ekranında müzik, anlatıcı ve efektler ayrı ayrı kısılır.
-- **Kayıt:** açılan bölümler ve en iyi yıldızlar o cihazda saklanır. Bu, eski 50 bölümlük oyunun yerine geçen yeni bir oyundur; eski yıldızlar buraya taşınmaz.
+- **Kayıt:** açılan bölümler ve en iyi yıldızlar o cihazda saklanır. Bu, eski 50 bölümlük oyunun yerine geçen yeni bir oyundur; eski yıldızlar buraya taşınmaz. 60 bölümlük sürümün kaydı ise korunur; oyun 61. bölümden sürer.
 - **GitHub'a göndermek:** klasördeki `yayinla.command` dosyasına çift tıkla.
 
 ## Kaynaklar

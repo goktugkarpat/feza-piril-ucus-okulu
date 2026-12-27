@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const D = MV.Dunya, B = MV.bolumler = MV.bolumler || [], RAD = Math.PI / 180;
-  const BIYOM = MV.BIYOM = ['cayir', 'kumsal', 'kar', 'seker', 'orman', 'gok', 'oyuncak', 'deniz', 'dino', 'uzay', 'lunapark', 'masal'];
+  const BIYOM = MV.BIYOM = ['cayir', 'kumsal', 'kar', 'seker', 'orman', 'gok', 'oyuncak', 'deniz', 'dino', 'uzay', 'lunapark', 'masal', 'ciftlik', 'golet', 'muzik', 'safari', 'guz', 'bambu', 'atolye', 'dogum'];
   MV.ornekBolum = [
     { no: 1, dunya: 1, biyom: 'cayir', fikir: 'Tek hamlede kapı gibi devrilen kule.', ucus: 3, arkadas: [{ tur: 'kuzu', x: 17, y: 4.65 }], yildiz: [[6, 7.4], [11, 8], [17, 7.4]],
       blok: [{ m: 'tahta', b: 'sutun', x: 15.6, y: 1.6, w: .7, h: 3.2 }, { m: 'tahta', b: 'sutun', x: 18.4, y: 1.6, w: .7, h: 3.2 }, { m: 'tahta', b: 'kalas', x: 17, y: 3.45, w: 4.4, h: .5 }], duzenek: [], cozum: [{ aci: 30, guc: .72 }], soz: 'b1' },
@@ -42,7 +42,7 @@
         tur++; const d = new D(v); let k = 0;
         for (; k < (v.ucus || 3) && d.kurtulan < d.ark.length; k++) {
           let a, g, once = d.kurtulan; if (iyi[k] && r() < .85) { a = iyi[k].aci + N() * 2.5 * el; g = iyi[k].guc + N() * .035 * el; }
-          else { const K = d.ark.filter(o => !o.kurtuldu), S = d.blok.filter(b => b.canli && !b.g.sabit), dg = d.duz.filter(q => q.t === 'dugme' && !q.acik), h = dg.length && r() < .25 ? { g: dg[Math.floor(r() * dg.length)].g } : S.length && r() < .4 ? S[Math.floor(r() * S.length)] : K[Math.floor(r() * K.length)], p = d.poz(h, {}); g = Math.min(1, Math.max(.4, huy + N() * .1)); a = MV.nisan(p.x, p.y, g, r() < .25, v.cekim); if (a === null) { g = Math.min(1, g + .25); a = MV.nisan(p.x, p.y, g, r() < .25, v.cekim); if (a === null) a = 42; } a += N() * 7 * el; g = Math.min(1, Math.max(.25, g + N() * .07 * el)); }
+          else { const K = d.ark.filter(o => !o.kurtuldu), S = d.blok.filter(b => b.canli && !b.g.sabit), dg = d.duz.map(q => q.t === 'dugme' ? (q.acik ? null : { g: q.g }) : q.nisan ? q.nisan : q.hedef && !q.acik ? { g: q.hedef } : null).filter(Boolean), h = dg.length && r() < .25 ? dg[Math.floor(r() * dg.length)] : S.length && r() < .4 ? S[Math.floor(r() * S.length)] : K[Math.floor(r() * K.length)], p = d.poz(h, {}); g = Math.min(1, Math.max(.4, huy + N() * .1)); a = MV.nisan(p.x, p.y, g, r() < .25, v.cekim); if (a === null) { g = Math.min(1, g + .25); a = MV.nisan(p.x, p.y, g, r() < .25, v.cekim); if (a === null) a = 42; } a += N() * 7 * el; g = Math.min(1, Math.max(.25, g + N() * .07 * el)); }
           a = Math.min(82, Math.max(-25, a)); g = Math.min(1, g); vur(d, { aci: a, guc: g }); if (d.kurtulan > once) iyi[k] = { aci: a, guc: g }; else if (iyi[k] && r() < .35) iyi[k] = null; el = Math.max(.35, el * .93);
         }
         if (d.kurtulan === d.ark.length) tamam = tur;

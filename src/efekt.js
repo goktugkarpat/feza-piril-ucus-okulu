@@ -271,12 +271,24 @@
       case 'yut': E.halka(x, y, 1.7, BALON, { omur: .4, kalin: .06, z: ARKA + .2 }); break;
       case 'puskur': E.damla(x, y + .4, 14, { aci: PI / 2, yay: 1.3, hiz: 13, boy: .2 }); E.halka(x, y + .3, 1.6, BALON, { oran: .4, omur: .4, kalin: .07, z: ARKA + .2 }); break;
       case 'fokur': E.damla(x, y, 4, { aci: PI / 2, yay: 1.4, hiz: 5, boy: .13 }); break;
-      case 'fiskir': E.damla(x, y + .4, 12, { aci: PI / 2, yay: 1, hiz: 14, boy: .2 }); E.toz(x, .4, 5, { aci: PI / 2, yay: 2.8, hiz: 5, boy: .4, c: BEYAZ, d: BALON }); break;
+      case 'fiskir': E.damla(x, y + .4, 12, { aci: PI / 2, yay: 1, hiz: 14, boy: .2 }); if (v.t !== 'hortum') E.toz(x, .4, 5, { aci: PI / 2, yay: 2.8, hiz: 5, boy: .4, c: BEYAZ, d: BALON }); break;
       case 'cek': E.yildiz(x, y, 4, { hiz: 4, boy: .22, z: ARKA, g: 0 }); break;
       case 'vur': E.patla(x, y, 1.2, { omur: .28, z: ARKA }); E.yildiz(x, y, 3, { z: ARKA, aci: PI / 2, yay: 2, hiz: 7, boy: .24 }); break;
       case 'can': E.halka(x, y, 3, SARI, { omur: .7, kalin: .08, z: ARKA + .2 }); E.halka(x, y, 2, BEYAZ, { gec: .14, omur: .6, kalin: .06, z: ARKA + .2 }); E.yildiz(x, y, 12, { hiz: 10, boy: .32, renk: RENK, z: ARKA }); break;
       case 'buyu': E.halka(x, y, 2.6, RENK[6], { omur: .55, kalin: .08, z: ARKA + .2 }); E.yildiz(x, y, 10, { hiz: 8, boy: .28, renk: [SARI, PEMBE, RENK[6]], r0: 1, z: ARKA, g: 1 }); break;
-      case 'sihir': E.halka(x, y, 2.4, SARI, { omur: .55, kalin: .08, z: ARKA + .2 }); E.yildiz(x, y, 10, { hiz: 9, boy: .28, renk: [SARI, PEMBE, RENK[4]], z: ARKA });
+      case 'sihir': E.halka(x, y, 2.4, SARI, { omur: .55, kalin: .08, z: ARKA + .2 }); E.yildiz(x, y, 10, { hiz: 9, boy: .28, renk: [SARI, PEMBE, RENK[4]], z: ARKA }); break;
+      /* 13–20. dünyalar */
+      case 'hopla': E.halka(x, y, 1.8, BALON, { oran: .35, omur: .4, kalin: .06, z: ARKA + .2 }); E.damla(x, y, 6, { aci: PI / 2, yay: 2, hiz: 7, boy: .15 }); break;
+      case 'sek': E.damla(x, y, 9, { aci: PI / 2, yay: 1.8, hiz: 9, boy: .17 }); E.halka(x, y, 2.2, BEYAZ, { oran: .3, omur: .5, kalin: .06, z: ARKA + .2 }); break;
+      case 'yuz': E.damla(x, y, 5, { aci: PI / 2, yay: 2, hiz: 5, boy: .15 }); E.halka(x, y, 1.6, BALON, { oran: .3, omur: .5, kalin: .05, z: ARKA + .2 }); break;
+      case 'cal': E.halka(x, y, 2, SARI, { oran: .5, omur: .4, kalin: .07, z: ARKA + .2 }); E.yildiz(x, y, 4, { hiz: 7, boy: .24, z: ARKA }); break;
+      case 'tamam': E.halka(x, y, 3, SARI, { omur: .7, kalin: .08, z: ARKA + .2 }); E.yildiz(x, y, 12, { hiz: 10, boy: .32, renk: RENK, z: ARKA }); break;
+      case 'ufle': E.halka(x, y, 1.7, SARI, { omur: .4, kalin: .06, z: ARKA + .2 }); E.yildiz(x, y, 6, { hiz: 9, boy: .26, renk: RENK, z: ARKA }); break;
+      case 'tut': E.halka(x, y, 1.4, RENK[3], { omur: .4, kalin: .06, z: ARKA + .2 }); break;
+      case 'birak': case 'cik': E.halka(x, y, 1.6, SARI, { omur: .4, kalin: .06, z: ARKA + .2 }); E.yildiz(x, y, 5, { hiz: 8, boy: .26, z: ARKA }); break;
+      case 'dolu': E.damla(x, y, 4, { aci: PI / 2, yay: 1.4, hiz: 5, boy: .13 }); break;
+      case 'yan': E.isik(x, y, 2.8, SARI, .3, .5, ARKA); E.halka(x, y, 2, SARI, { omur: .5, kalin: .06, z: ARKA + .2 }); break;
+      case 'ac': E.yildiz(x, y, 14, { hiz: v.t === 'havai' ? 11 : 9, boy: .3, renk: RENK, r0: .6, z: ARKA }); E.halka(x, y, v.t === 'havai' ? (v.r || 4) * .8 : 2, SARI, { omur: .55, kalin: .07, z: ARKA + .2 });
     }
   });
   const varan = []; // [kalan sn, n]
@@ -311,7 +323,7 @@
   function yanlar(n) { const a = gorus(), y = Math.max(a.y0, 0) + a.h * .12, g = Math.min(30, 9 + a.h * .85); E.konfeti(a.x0 - .2, y, n, g, 1.08, .6); E.konfeti(a.x1 + .2, y, n, g, PI - 1.08, .6); }
   let senT = -1, senS = 0, senI = 0, senTop = 0, yagT = 0, yagI = 0;
   E.senlik = function (sn) { senT = 0; senS = sn || 7; senI = 0; senTop = 0; yagT = 0; };
-  MV.on('dunyaBitti', v => { E.senlik(v && v.dunya >= 12 ? 12 : 7); const a = gorus(); E.dalga((a.x0 + a.x1) / 2, Math.max(a.y0, 0), a.w * .44, { omur: 4, z: SON - .2, gec: .2, yumusak: 1 }); });
+  MV.on('dunyaBitti', v => { E.senlik(v && v.dunya >= 20 ? 12 : 7); const a = gorus(); E.dalga((a.x0 + a.x1) / 2, Math.max(a.y0, 0), a.w * .44, { omur: 4, z: SON - .2, gec: .2, yumusak: 1 }); });
   function senlikGuncelle(dt) {
     for (let i = isler.length - 1; i >= 0; i--) { const h = isler[i]; h.t -= dt; if (h.t <= 0) { isler.splice(i, 1); h.f(); } }
     for (let i = havSira.length - 1; i >= 0; i--) { const h = havSira[i]; h.t -= dt; if (h.t <= 0) { const a = gorus(); E.havai(a.x0 + a.w * h.u, a.y0 + a.h * h.h, RENK[h.c]); havSira.splice(i, 1); } }

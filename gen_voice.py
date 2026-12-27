@@ -13,7 +13,7 @@ YÖNTEM: bilgisayarda çalışan açık model; hiçbir metin internete gitmez. S
            python gen_voice.py --yalniz=pop1,cek1 bunları yeniden kaydet
            python gen_voice.py --denetle          paketteki SON kayıtları ölç ve Whisper ile yeniden yazdır
 Modeller ve Python ortamı (yalnız okunur): DINO_SES ortam değişkeni, yoksa <kullanıcı>/dino-atolye/ses_tts (kurulumu Dinozor Vadisi/gen_voice.py başında).
-Denemelerin yazıldığı yer: PIRIL_SES, yoksa <kullanıcı>/oyun-atolye/piril/uretim/ses/ham
+Denemelerin yazıldığı yer: PIRIL_SES, yoksa <kullanıcı>/ucus-atolye/gecici/ses_ham
 Kural: "Aa", "Oo" gibi kısaltmaya benzeyen sözcük, İngilizce sözcük, üzen ya da azarlayan söz yok. Yalnız Pırıl uçar. Bölümün 'soz' anahtarı da buradan seçilir."""
 import base64, json, os, re, subprocess, sys
 sys.dont_write_bytecode = True
@@ -50,6 +50,14 @@ SOZ = {
     "dunya_uzay": "Uzaya çıktık! Bak, yıldızlar ne kadar yakın.",
     "dunya_lunapark": "Lunaparka geldik! Işıklar rengarenk yanıyor.",
     "dunya_masal": "Masal ülkesine geldik! Burada sihirli şeyler var.",
+    "dunya_ciftlik": "Çiftliğe geldik! Çimenler mis gibi kokuyor.",
+    "dunya_golet": "Nilüfer gölüne geldik! Dinle, kurbağalar şarkı söylüyor.",
+    "dunya_muzik": "Müzik diyarına geldik! Burada her şeyden müzik çıkıyor.",
+    "dunya_safari": "Burası safari! Bak, güneş ne kadar parlak.",
+    "dunya_guz": "Sonbahar ormanına geldik! Yapraklar turuncu turuncu parlıyor.",
+    "dunya_bambu": "Bambu bahçesine geldik! Dinle, bambular hışırdıyor.",
+    "dunya_atolye": "Mucit atölyesine geldik! Burada her şey dönüyor.",
+    "dunya_dogum": "Doğum günü adasına geldik! Bak, her yer balon dolu.",
     # --- dünyalar: bitiş
     "bitti_cayir": "Çayırdaki bütün arkadaşlar kurtuldu! Pırıl uçmaya alışıyor.",
     "bitti_kumsal": "Kumsalda herkes kurtuldu! Pırıl artık daha düzgün uçuyor.",
@@ -62,7 +70,14 @@ SOZ = {
     "bitti_dino": "Dinozorlar vadisinde herkes kurtuldu! Minik dinozorlar çok sevindi.",
     "bitti_uzay": "Uzayda herkes kurtuldu! Yıldızlar bize göz kırpıyor.",
     "bitti_lunapark": "Lunaparkta herkes kurtuldu! Hadi, dönme dolaba binelim.",
-    "bitti_masal": "Masal ülkesinde herkes kurtuldu! Şimdi büyük şenlik başlıyor.",
+    "bitti_masal": "Masal ülkesinde herkes kurtuldu! Bak, uzakta bir çiftlik görünüyor!",
+    "bitti_ciftlik": "Çiftlikte herkes kurtuldu! Şimdi çimenlerde koşma zamanı.",
+    "bitti_golet": "Gölde herkes kurtuldu! Kurbağalar sevinçten zıplıyor.",
+    "bitti_muzik": "Müzik diyarında herkes kurtuldu! Hadi, hep birlikte dans edelim.",
+    "bitti_safari": "Safaride herkes kurtuldu! Yavru aslanlar bize teşekkür ediyor.",
+    "bitti_guz": "Sonbahar ormanında herkes kurtuldu! Sincaplar palamut topluyor.",
+    "bitti_bambu": "Bambu bahçesinde herkes kurtuldu! Fenerler ışıl ışıl yanıyor.",
+    "bitti_atolye": "Mucit atölyesinde herkes kurtuldu! Sırada büyük bir doğum günü var.",
     # --- kim mahsur kaldı
     "ark_kuzu": "Bak, minik kuzu baloncuğun içinde kalmış.",
     "ark_kaplumbaga": "Bak, kaplumbağa baloncuğun içinde el sallıyor.",
@@ -76,6 +91,14 @@ SOZ = {
     "ark_uzayli": "Bak, sevimli uzaylı bize el sallıyor.",
     "ark_fil": "Bak, yavru fil hortumunu sallıyor.",
     "ark_tekboynuz": "Bak, tek boynuzlu at baloncuğun içinde parlıyor.",
+    "ark_inek": "Bak, yavru inek baloncuğun içinde bekliyor.",
+    "ark_kurbaga": "Bak, küçük kurbağa baloncuğun içinde zıplıyor.",
+    "ark_kedi": "Bak, minik kedi bize el sallıyor.",
+    "ark_aslan": "Bak, yavru aslan bizi çağırıyor.",
+    "ark_sincap": "Bak, küçük sincap baloncuğun içinde kalmış.",
+    "ark_panda": "Bak, tatlı panda bize gülümsüyor.",
+    "ark_kirpi": "Bak, minik kirpi bizi bekliyor.",
+    "ark_tilki": "Bak, yavru tilki kuyruğunu sallıyor.",
     # --- kurtuldu
     "kur_kuzu": "Kuzu kurtuldu! Zıp zıp zıplıyor.",
     "kur_kaplumbaga": "Kaplumbağa kurtuldu! Yavaş yavaş geliyor.",
@@ -89,6 +112,14 @@ SOZ = {
     "kur_uzayli": "Uzaylı kurtuldu! Yeni arkadaşlarını çok sevdi.",
     "kur_fil": "Fil kurtuldu! Hortumuyla bizi selamlıyor.",
     "kur_tekboynuz": "Tek boynuzlu at kurtuldu! Yelesi ışıl ışıl.",
+    "kur_inek": "Yavru inek kurtuldu! Hoplaya zıplaya geliyor.",
+    "kur_kurbaga": "Kurbağa kurtuldu! Zıp zıp geliyor.",
+    "kur_kedi": "Kedi kurtuldu! Mutlu mutlu mırıldanıyor.",
+    "kur_aslan": "Yavru aslan kurtuldu! Çok cesurdu.",
+    "kur_sincap": "Sincap kurtuldu! Koşa koşa geliyor.",
+    "kur_panda": "Panda kurtuldu! Hepimize sarılmak istiyor.",
+    "kur_kirpi": "Kirpi kurtuldu! Minik minik adımlarla geliyor.",
+    "kur_tilki": "Tilki kurtuldu! Sevinçten yerinde duramıyor.",
     "pop1": "Baloncuk patladı, arkadaşımız kurtuldu!",
     "pop2": "Bak, yumuşacık yere indi!",
     "kalan1": "Bak, bir arkadaşımız daha var.",
@@ -154,6 +185,22 @@ SOZ = {
     "ip_cekic": "Yastığa hızlı vurursak çan çalar mı?",
     "ip_buyut": "Bu ışıklı halkadan geçersek ne olur acaba?",
     "ip_degnek": "Sihirli değneğe dokunursak ne değişir acaba?",
+    "ip_degirmen": "Yel değirmeninin kanatları dönüyor! Pırıl değerse ne olur?",
+    "ip_makara": "Bu iki sepet aynı ipe bağlı. Biri inerse öbürü ne yapar?",
+    "ip_nilufer": "Bu nilüfer yaprağı yay gibi! Üstüne düşersek ne olur?",
+    "ip_su": "Bak, burası su! Pırıl taş gibi sekebilir mi acaba?",
+    "ip_davul": "Kocaman bir davul! Pırıl üstüne düşerse ne olur?",
+    "ip_trompet": "Bu trompetin içine girersek bizi nereye üfler?",
+    "ip_sarmasik": "Bu uzun sarmaşığı tutarsak nereye sallanırız?",
+    "ip_hortum": "Fil hortumunu uzatmış! Sırtına dokunursak ne yapar acaba?",
+    "ip_kutuk": "Bu kütüğün içi boş! Girersek nereden çıkarız?",
+    "ip_palamut": "Bu ağaç palamut dolu! Dalı sallanırsa ne olur?",
+    "ip_bambu": "Bu bambu çok esnek! Eğilince Pırıl'a ne yapar?",
+    "ip_fener": "Kağıt fener ipe bağlı. Yanarsa neyi kaldırır acaba?",
+    "ip_disli": "Kocaman çark dönüyor! Pırıl'ı nereye taşır acaba?",
+    "ip_bant": "Bu yol kendi kendine yürüyor! Üstündekiler nereye gider?",
+    "ip_hediye": "Kurdeleli bir hediye! İçinden ne fırlar acaba?",
+    "ip_havai": "Bu havai fişek çiçek gibi açılıyor! Yanındakilere ne olur?",
     "dugme1": "Düğmeye bastın, kapı açıldı!",
     # --- 31–60: her bölümün kendi sorusu
     "b31": "Ev köprünün altında kalmış. Onu kim itebilir?",
@@ -186,12 +233,53 @@ SOZ = {
     "b58": "Anahtar deliği daracık! Pırıl oradan sığar mı?",
     "b59": "Değnek mi, ışıklı halka mı? Hangisi önce?",
     "b60": "Büyük şenlik şatosuna geldik! Sence nereden başlayalım?",
+    # --- 61–100: her bölümün kendi sorusu
+    "b61": "Yel değirmeni dönüyor! Pırıl kanadına değerse nereye savrulur acaba?",
+    "b62": "Yavru inek kuyunun dibinde! Boş sepete konarsak kova ne yapar?",
+    "b63": "Koca top sepete düşerse, ahır ne yapar acaba?",
+    "b64": "Bu değirmen ters dönüyor! Üstünden mi geçelim, altından mı?",
+    "b65": "Koca çiftlik bizi bekliyor! Hangi uçuş kime gitsin, iyi düşün.",
+    "b66": "Yüksek evin önü kapalı! Şu kocaman yaprak ne işe yarar acaba?",
+    "b67": "Köprü çok alçak! Taşlar suyun üstünde nasıl seker, hatırlıyor musun?",
+    "b68": "Terasın önü duvar. Acaba oraya arkadan nasıl çıkılır?",
+    "b69": "Yapraklar merdiven gibi dizilmiş! Önce hangisine konsak?",
+    "b70": "Kurbağaların göl şatosu! Hangi uçuş hangi kurbağaya gitsin?",
+    "b71": "Kocaman bir davul bize bakıyor! Pırıl ona çarparsa nereye seker?",
+    "b72": "Trompetin ağzı yukarı bakıyor. İçine düşen nereden çıkar acaba?",
+    "b73": "Trompet yüksekte, ağzı aşağıda. Pırıl'ı oraya kim zıplatabilir?",
+    "b74": "Üç davul da susuyor. Hepsini çalarsak yukarıda ne olur?",
+    "b75": "Tepedeki taş top nereye düşmeli? Havadaki davulu da unutma!",
+    "b76": "Kule duvarın arkasında kalmış. Ağaçtan sarkan sarmaşık ne işe yarar acaba?",
+    "b77": "Pencere Pırıl'a dar geliyor. Peki oradan başka ne geçebilir?",
+    "b78": "Fil bu sefer kulenin arkasında duruyor. Sırtına nasıl varırız?",
+    "b79": "Kapı kapalı! Su şimdi nereye gider? Önce neyi açsak acaba?",
+    "b80": "Aslan Kayası çok yüksek! Bir sarmaşık yetmezse ne yaparız?",
+    "b81": "Bu kütüğün içi bomboş! Acaba öbür ucu nereye çıkıyor?",
+    "b82": "Meşenin dalları palamut dolu. Biri ağacı gıdıklasa ne olur dersin?",
+    "b83": "Kütüğün kapısı kapalı. Düğmeye bizim yerimize kim basabilir?",
+    "b84": "İki kütük, iki yol! Gözünle izle bakalım, hangisi kaleye gidiyor?",
+    "b85": "Kocaman meşe kalesi! Hangi sincaba hangi yoldan gidilir, bir düşün.",
+    "b86": "Kocaman bambu yay gibi! Pırıl ona çarparsa hangi pandaya uçar?",
+    "b87": "Panda taş kafesin altında kalmış. Tepedeki fener yanarsa ne olur?",
+    "b88": "Fenerin önünü kaya kapatmış. Bambu bize yardım eder mi?",
+    "b89": "Asansör kuyunun dibinde bekliyor. Feneri acaba hangi yandan yakarız?",
+    "b90": "Büyük panda sarayı! Koca kat çok ağır, tek fener yeter mi?",
+    "b91": "Taş kapı koca çarkların üstünde duruyor. Çarklar dönerse ne olur?",
+    "b92": "Ağır ev yürüyen bandın üstünde. Bandı ne çalıştırır acaba?",
+    "b93": "Çark dönünce sandıklar da yürüyor. Peki hangi yana giderler?",
+    "b94": "Bandın ucunda kapı var. Önce hangisine dokunsak acaba?",
+    "b95": "Mucidin büyük makinesi hazır! Hangi parçadan başlasak?",
+    "b96": "Bu kocaman hediyenin içinde ne var acaba? Bir dokunsak mı?",
+    "b97": "Havai fişek iki kulenin arasına saklanmış. Oraya nereden girilir?",
+    "b98": "Bacanın tepesi kapalı. Yukarıya aşağıdan nasıl çıkarız?",
+    "b99": "Fişeklerin burnuna iyi bak. Hangisi nereye uçar?",
+    "b100": "Bugün büyük doğum günü! Arkadaşlarımız pastanın üstünde. Hangisinden başlayalım?",
     # --- büyük kule, yardım
     "buyuk1": "Bu kule kocaman! Haydi, hepsini devirelim!",
     "buyuk2": "En büyük kuleye geldik! Hazır mısın?",
     "yardim1": "Bak, parlayan yere vurmayı deneyelim.",
     "yardim2": "Işıklı yolu izle. Pırıl oradan uçsun!",
-    # --- final
+    # --- final: 100. bölümün sonu
     "final1": "Bütün arkadaşlar kurtuldu! Pırıl artık gerçek bir uçucu!",
     "final2": "Hepsini sen kurtardın Feza! Uçuş okulu bitti, şimdi şenlik var!",
     "final3": "İstediğin yere dönüp, yeniden oynayabilirsin.",
@@ -199,7 +287,7 @@ SOZ = {
 OKUNUS = [(r"\bFeza\b", "Fezâ")]   # uzatma işareti olmazsa model "Feyza" okuyor
 ROOT = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(ROOT, "sesler"); PAKET = os.path.join(OUT, "anlatici.js")
 EV = os.path.expanduser("~"); ATOLYE = os.environ.get("DINO_SES") or os.path.join(EV, "dino-atolye", "ses_tts")
-HAM = os.environ.get("PIRIL_SES") or os.path.join(EV, "oyun-atolye", "piril", "uretim", "ses", "ham")
+HAM = os.environ.get("PIRIL_SES") or os.path.join(EV, "ucus-atolye", "gecici", "ses_ham")
 ORNEK = os.path.join(OUT, ".anlatici_ornek.flac")
 ORNEK_METIN = "Merhaba! Bugün seninle birlikte kocaman bir ormana gidiyoruz. Bak bakalım, orada kimler varmış? Hadi, elimi tut, hiç korkma!"
 DENEME, YETER, ESIK, COKIYI, LUFS = 14, 2, 3.5, 4.0, -17.0   # ESIK üstü YETER kayıt ya da COKIYI üstü tek kayıt çıkınca durur; puan hızlı okumayı ağır cezalandırır: 5 yaş için hece/sn 5,5 civarı
