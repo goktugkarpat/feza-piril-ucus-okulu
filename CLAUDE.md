@@ -25,7 +25,7 @@ Olay adları: `bolum cek birak ucus tepe carp kir zipla ruzgar portal dugme kopa
 
 ## Bölüm yazarken
 - `{no, dunya, biyom, fikir, ucus, arkadas, yildiz, blok, duzenek, cozum, soz}`. Fizik ayarı ya da blok değişirse 100 bölümün hepsi yeniden denenmeli: tarayıcısız `node tools/dene.js 1-100 --cocuk 40` (birkaç aralığa bölüp yan yana), oyunda `MV.bolumDenetle(no)` (sorun listesi), `MV.dene(no)` (yazılı çözüm), `MV.cocuk(no, 40)` (kaç turda bitiyor).
-- Hedef: 1. dünya 1 tur, 2. dünya 2, 3–4. dünya 2–3, 5–6. dünya 3–4 tur; 7–20. dünyada ilk bölüm 1–2, ortadakiler 2–3, sonuncu 3 tur; hiçbirinde "hiç bitiremeyen" %10'u geçmesin.
+- Hedef: 1. dünya 1 tur, 2. dünya 2, 3–4. dünya 2–3, 5–6. dünya 3–4 tur; 7–20. dünyada ilk bölüm 1–2, ortadakiler 2–3, sonuncu 3 tur; hiçbirinde "hiç bitiremeyen" %10'u geçmesin. 27 Aralık 2026'da ebeveyn 76 ile 81–100'ü zorlaştırttı (çoğunda uçuş hakkı azaltıldı); bu bölümler yeniden kolaylaştırılmasın.
 - `soz` düşündürür, çözümü söylemez. Kayıtlı anahtar yazılmamışsa `ses.js`'teki `FIKIR` listesi kullanılır.
 
 ## Kayıt

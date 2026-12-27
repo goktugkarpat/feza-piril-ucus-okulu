@@ -7,7 +7,7 @@
 
   /* 86 · KOCAMAN BAMBU */
   ekle({ no: 86, fikir: 'Kocaman bambu ona çarpanı hep aynı yaya fırlatır: kayanın arkasındaki pandaya bambu götürür, pagodadakine bambunun üstünden uç.', zayif: [10, 5.5],
-    arkadas: [P(21.6, .9), P(27.4, 7.6)], yildiz: [[5, 5.2], [15, 13], [27.4, 13.6]],
+    arkadas: [P(21.6, .9), P(27.4, 7.6), P(16.9, 8.9)], yildiz: [[5, 5.2], [15, 13], [27.4, 13.6]],
     blok: [
       q('tas', 'kutu', 16.6, 0, 2.2, 3.4, S), q('tas', 'sutun', 16.9, 3.4, 1.5, 4.6, S),
       q('tas', 'kutu', 27.4, 0, 6, 2.8, S),
@@ -16,7 +16,7 @@
     duzenek: [{ t: 'bambu', x: 10, y: 0, boy: 8, a: 65, guc: 15 }], cozum: [{ aci: 12, guc: .8 }, { aci: 45, guc: .9 }], cozum3: [{ aci: 48, guc: 1 }, { aci: 45, guc: .82 }] });
 
   /* 87 · TAŞ KAFES */
-  ekle({ no: 87, ucus: 4, fikir: 'Kâğıt fener yanınca taş kafesi göğe kaldırır: üstündeki ev kayıp iner, altındaki pandaya yol açılır.', zayif: [18, 11],
+  ekle({ no: 87, ucus: 2, fikir: 'Kâğıt fener yanınca taş kafesi göğe kaldırır: üstündeki ev kayıp iner, altındaki pandaya yol açılır.', zayif: [18, 11],
     arkadas: [P(18.6, .9), P(22.6, 5.65)], yildiz: [[8, 8.6], [17.6, 13.4], [13.6, 2.4]],
     blok: [
       q('tas', 'kemer', 18.6, 0, 5.4, 4.2, F), q('tas', 'sutun', 26, 0, 1.1, 4.2, S),
@@ -24,7 +24,7 @@
     duzenek: [{ t: 'fener', x: 17.6, y: 10, yuk: 5, id: 1, r: 1.4 }], cozum: [{ aci: 48, guc: .91 }, { aci: -9, guc: .73 }] });
 
   /* 88 · BAMBUDAN FENERE */
-  ekle({ no: 88, ucus: 4, fikir: 'Fenerin önünü kaya kapatır, ona yalnız bambu atar; fener taş kapıyı kaldırınca bambunun üstünden dümdüz içeri uç.', zayif: [8, 2.4],
+  ekle({ no: 88, ucus: 3, fikir: 'Fenerin önünü kaya kapatır, ona yalnız bambu atar; fener taş kapıyı kaldırınca bambunun üstünden dümdüz içeri uç.', zayif: [8, 2.4],
     arkadas: [P(20.2, 2.9), P(21, 8.5)], yildiz: [[5, 5.4], [15.6, 12.6], [21, 14.4]],
     blok: [
       q('tas', 'sutun', 7.2, 6.8, 1, 4.6, A), q('tas', 'sutun', 13.6, 0, 1.2, 7, F),
@@ -42,7 +42,7 @@
     duzenek: [{ t: 'fener', x: 16.2, y: 8.6, yuk: 3.2, r: 1.3, id: 1, cik: .15 }, { t: 'bambu', x: 26, y: 0, boy: 9.5, a: 155, guc: 14.4 }, { t: 'bambu', x: 30.5, y: 0, boy: 11, a: 160, guc: 17 }], cozum: [{ aci: 48, guc: .91 }, { aci: 60, guc: .86 }, { aci: 12, guc: 1 }], cozum3: [{ aci: 24, guc: 1 }, { aci: 48, guc: .91 }, { aci: 12, guc: 1 }] });
 
   /* 90 · PANDA SARAYI */
-  ekle({ no: 90, ucus: 5, fikir: 'Koca saray katını tek fener kaldıramaz: öndekine kendin uç, arkadakine bambudan bambuya atla; kat kalkınca altına dal.', zayif: [8, 2.4],
+  ekle({ no: 90, ucus: 4, fikir: 'Koca saray katını tek fener kaldıramaz: öndekine kendin uç, arkadakine bambudan bambuya atla; kat kalkınca altına dal.', zayif: [8, 2.4],
     arkadas: [P(20, 2.9), P(20, 6.5), P(25.8, 3.5)], yildiz: [[5, 5], [12.6, 12], [25.5, 10.8]],
     blok: [
       q('tas', 'kemer', 20, 0, 7.4, 5.6, F), q('tas', 'kutu', 20, 0, 3.6, 2, S),

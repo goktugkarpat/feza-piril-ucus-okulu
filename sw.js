@@ -3,7 +3,7 @@
    Eski önbellekleri silerken YALNIZ 'piril-ucus-okulu-' ile başlayanları siler (aynı sitedeki diğer oyunlara dokunmaz). */
 'use strict';
 const PREFIX = 'piril-ucus-okulu-';
-const CACHE = PREFIX + 'v4aa7716769';
+const CACHE = PREFIX + 'vaa3f7380f9';
 const DOSYALAR = [
   './',
   'arayuz.css',

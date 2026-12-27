@@ -7,7 +7,7 @@
 
   /* 76 · ASMA: akasyadan sarkan asma, kaya duvarın üstünden dikine atar */
   ekle(76, {
-    fikir: 'Kaya duvar çok yüksek: akasyadan sarkan asmaya tutun, seni duvarın ardındaki uzun kuleye o savursun; duvarın önündeki kulübeye ayrıca alçaktan uç.', zayif: [11.5, 7.6],
+    ucus: 2, fikir: 'Kaya duvar çok yüksek: akasyadan sarkan asmaya tutun, seni duvarın ardındaki uzun kuleye o savursun; duvarın önündeki kulübeye ayrıca alçaktan uç.', zayif: [11.5, 7.6],
     arkadas: [A(21.5, 11.45), A(12.6, .9)], yildiz: [[5.4, 6.2], [17.6, 11.6], [24.5, 15.6]],
     blok: [
       q('tas', 'kutu', 16.4, 0, 1.6, 8, S),

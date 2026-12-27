@@ -7,15 +7,15 @@
 
   /* 91 · DEV ÇARKLAR */
   ekle({ no: 91, fikir: 'Taş kapı iki dev çarkın tepesinde: birine dokun, çarklar ters döner, kapının ayakları iki yana açılır. Arkadaki gözcüye de aşırtma uç.', zayif: [15, 5],
-    arkadas: [K(18.6, 11.05), K(28.4, 6.1)], yildiz: [[8, 7.4], [18.6, 8.2], [23.6, 12.5]],
+    arkadas: [K(18.6, 11.05), K(28.4, 6.1), K(24.9, .9)], yildiz: [[8, 7.4], [18.6, 8.2], [23.6, 12.5]],
     blok: [
       q('tas', 'sutun', 15.6, 6.94, 1.3, 2.6), q('tas', 'sutun', 21.6, 6.94, 1.3, 2.6), q('tas', 'kalas', 18.6, 9.54, 8.4, .6),
       q('tas', 'kutu', 16.7, 10.14, .9, 2.3), q('tas', 'kutu', 20.5, 10.14, .9, 2.3), q('tas', 'kalas', 18.6, 12.44, 5.2, .5), q('tahta', 'ucgen', 18.6, 12.94, 3.6, 2),
-      q('tas', 'sutun', 28.4, 0, 1.4, 4.6, S), q('tas', 'kalas', 28.4, 4.6, 4.4, .6, S), q('tahta', 'sutun', 26.9, 5.2, .6, 2.6), q('tahta', 'sutun', 29.9, 5.2, .6, 2.6), q('tahta', 'kalas', 28.4, 7.8, 4.2, .5), q('tahta', 'ucgen', 28.4, 8.3, 3.2, 2)],
-    duzenek: [{ t: 'disli', x: 15.6, y: 3.6, r: 3, a0: 90, uyur: 1 }, { t: 'disli', x: 21.6, y: 3.6, r: 3, uyur: 1 }], cozum: [{ aci: 42, guc: 0.73 }, { aci: 48, guc: 0.7 }], cozum3: [{ aci: 74, guc: 0.92 }, { aci: 53, guc: 0.82 }, { aci: 56, guc: 0.91 }] });
+      q('tas', 'sutun', 10.6, 0, 1.3, 5.8, S), q('tas', 'sutun', 28.4, 0, 1.4, 4.6, S), q('tas', 'kalas', 28.4, 4.6, 4.4, .6, S), q('tahta', 'sutun', 26.9, 5.2, .6, 2.6), q('tahta', 'sutun', 29.9, 5.2, .6, 2.6), q('tahta', 'kalas', 28.4, 7.8, 4.2, .5), q('tahta', 'ucgen', 28.4, 8.3, 3.2, 2)],
+    duzenek: [{ t: 'disli', x: 15.6, y: 3.6, r: 3, a0: 90, uyur: 1 }, { t: 'disli', x: 21.6, y: 3.6, r: 3, uyur: 1 }], cozum: [{ aci: 50, guc: 1 }, { aci: 44, guc: 0.7 }], cozum3: [{ aci: 50, guc: 1 }, { aci: 44, guc: 0.7 }] });
 
   /* 92 · YÜRÜYEN BANT */
-  ekle({ no: 92, fikir: 'Taş ev yürüyen bandın üstünde: direğin tepesindeki düğmeye bas, bant evi ucuna kadar taşısın, ev kenardan insin.', zayif: [15.2, 9.6],
+  ekle({ no: 92, ucus: 2, fikir: 'Taş ev yürüyen bandın üstünde: direğin tepesindeki düğmeye bas, bant evi ucuna kadar taşısın, ev kenardan insin.', zayif: [15.2, 9.6],
     arkadas: [K(20, 5.3), K(27.6, .9), K(11.4, .9)], yildiz: [[7, 7.6], [20, 11.4], [24, 1.8]],
     blok: [
       q('tas', 'sutun', 18.5, 4.4, .8, 2.6), q('tas', 'sutun', 21.5, 4.4, .8, 2.6), q('tas', 'kalas', 20, 7, 4.4, .6), q('tas', 'ucgen', 20, 7.6, 3, 1.7),
@@ -24,7 +24,7 @@
     duzenek: [{ t: 'bant', x: 20.6, y: 4, w: 8, h: .8, hiz: 4, id: 1 }, { t: 'dugme', x: 15.2, y: 9.8, a: 90, r: .9, id: 1 }], cozum: [{ aci: 46, guc: 0.83 }, { aci: 2, guc: 0.98 }], cozum3: [{ aci: 50, guc: 0.83 }, { aci: 34, guc: 0.96 }, { aci: -2, guc: 0.73 }] });
 
   /* 93 · TAŞ SANDIK MAKİNESİ */
-  ekle({ no: 93, fikir: 'Çark bandı çevirir: çarkın üstüne uçarsan sandıklar sağa, altına uçarsan sola iner. İki evin de damı sandık bekliyor.', ucus: 4, zayif: [12, 7],
+  ekle({ no: 93, fikir: 'Çark bandı çevirir: çarkın üstüne uçarsan sandıklar sağa, altına uçarsan sola iner. İki evin de damı sandık bekliyor.', ucus: 3, zayif: [12, 7],
     arkadas: [K(17, .9), K(30.6, .9)], yildiz: [[6, 8.6], [23.6, 12], [8.6, 3.3]],
     blok: [
       q('tas', 'kutu', 20.6, 7.9, 1.4, 1.4), q('tas', 'kutu', 22.6, 7.9, 1.4, 1.4), q('tas', 'kutu', 24.6, 7.9, 1.4, 1.4), q('tas', 'kutu', 26.6, 7.9, 1.4, 1.4),
@@ -33,12 +33,12 @@
     duzenek: [{ t: 'bant', x: 23.6, y: 7.5, w: 8.4, h: .8, hiz: 3.4, id: 1 }, { t: 'disli', x: 12, y: 6.8, r: 3, uyur: 1, id: 1, sure: 1.2 }], cozum: [{ aci: 12, guc: 0.81 }, { aci: 63, guc: 0.74 }, { aci: 39, guc: 0.85 }], cozum3: [{ aci: 52, guc: 0.89 }, { aci: 40, guc: 0.89 }, { aci: 20, guc: 0.91 }, { aci: 10, guc: 0.96 }] });
 
   /* 94 · ÖNCE KAPI */
-  ekle({ no: 94, fikir: 'Bandın ucunda kapı var: önce direkteki düğmeyle kapıyı aç, sonra çarkı çevir; taş ev açık kapıdan yürüyüp insin.', ucus: 4, zayif: [12.4, 3],
+  ekle({ no: 94, fikir: 'Bandın ucunda kapı var: önce direkteki düğmeyle kapıyı aç, sonra çarkı çevir; taş ev açık kapıdan yürüyüp insin.', ucus: 3, zayif: [12.4, 3],
     arkadas: [K(19.6, 5.3), K(28.6, .9)], yildiz: [[5.4, 5.6], [19.6, 12], [26, 8]],
     blok: [
       q('tas', 'kemer', 19.6, 4.4, 4.4, 3.4), q('tas', 'kutu', 19.6, 7.8, 1.8, 1.5), q('tahta', 'ucgen', 19.6, 9.3, 2.4, 1.6),
       q('tas', 'sutun', 15.6, 0, .9, 10.8, S), q('tas', 'sutun', 25.2, 0, 1, 3.9, S)],
-    duzenek: [{ t: 'bant', x: 20.4, y: 4, w: 8.4, h: .8, hiz: 4, id: 1 }, { t: 'disli', x: 12.6, y: 2.45, r: 2, uyur: 1, id: 1 }, { t: 'kapi', x: 25.2, y: 7.4, w: .7, h: 7, id: 2, dx: 0, dy: -7 }, { t: 'dugme', x: 14.8, y: 9.7, a: 180, r: .9, id: 2 }], cozum: [{ aci: 46, guc: 0.83 }, { aci: 15, guc: 0.9 }], cozum3: [{ aci: 46, guc: 0.75 }, { aci: 52, guc: 0.86 }, { aci: 37, guc: 0.83 }] });
+    duzenek: [{ t: 'bant', x: 20.4, y: 4, w: 8.4, h: .8, hiz: 4, id: 1 }, { t: 'disli', x: 12.6, y: 2.45, r: 2, uyur: 1, id: 1 }, { t: 'kapi', x: 25.2, y: 7.4, w: .7, h: 7, id: 2, dx: 0, dy: -7 }, { t: 'dugme', x: 14.8, y: 9.7, a: 180, r: 1.2, id: 2 }], cozum: [{ aci: 46, guc: 0.83 }, { aci: 15, guc: 0.9 }], cozum3: [{ aci: 46, guc: 0.75 }, { aci: 52, guc: 0.86 }, { aci: 37, guc: 0.83 }] });
 
   /* 95 · MUCİDİN BÜYÜK MAKİNESİ */
   ekle({ no: 95, fikir: 'Büyük makine: çarkın uzun kolu kuleyi yatırır, yolu açar; düğme bandı yürütür, bant taş köşkü indirir. Hangisi önce?', ucus: 3, zayif: [14.4, 5],
